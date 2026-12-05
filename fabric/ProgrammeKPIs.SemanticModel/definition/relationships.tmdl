@@ -1,0 +1,11 @@
+relationship 32019531-9637-52bc-b876-7438a271141f
+	fromColumn: fact_service_delivery.date_key
+	toColumn: dim_date.date_key
+
+relationship 1941aac6-bf76-500e-a517-81b364bb7b7b
+	fromColumn: fact_service_delivery.ma_code
+	toColumn: dim_member_association.ma_code
+
+relationship ac355200-16b5-5943-a9ad-4e0831cef2ee
+	fromColumn: fact_service_delivery.service_code
+	toColumn: dim_service.service_code

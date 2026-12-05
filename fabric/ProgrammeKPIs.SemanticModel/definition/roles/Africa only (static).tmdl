@@ -1,0 +1,4 @@
+role 'Africa only (static)'
+	modelPermission: read
+
+	tablePermission dim_member_association = dim_member_association[region] = "Africa"

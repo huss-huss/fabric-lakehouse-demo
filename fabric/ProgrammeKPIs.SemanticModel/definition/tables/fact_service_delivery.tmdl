@@ -1,0 +1,102 @@
+table fact_service_delivery
+	lineageTag: 9199dae7-1d9a-589c-a668-f6c85dbc7582
+
+	measure 'Clients Served' = SUM ( fact_service_delivery[clients_served] )
+		formatString: #,0
+		lineageTag: 8e1df6b2-15df-548d-9bee-22032f400bdf
+
+	measure 'CYP' = SUM ( fact_service_delivery[cyp] )
+		formatString: #,0.0
+		lineageTag: a38944db-0bc8-5fcf-b5a9-de33c0cb9357
+
+	measure 'Youth Clients' = CALCULATE ( [Clients Served], fact_service_delivery[is_youth] = TRUE () )
+		formatString: #,0
+		lineageTag: baeb7f34-ab76-533a-a79f-0aa824592163
+
+	measure 'Youth Share' = DIVIDE ( [Youth Clients], [Clients Served] )
+		formatString: 0.0%
+		lineageTag: ba7fbe38-783b-5d08-b34b-164ee443d284
+
+	measure 'Reporting Clinics' = DISTINCTCOUNT ( fact_service_delivery[clinic_code] )
+		formatString: #,0
+		lineageTag: 2045f208-cc30-5011-9230-1226668c646b
+
+	measure 'Clients Served PM' = CALCULATE ( [Clients Served], DATEADD ( dim_date[month_start], -1, MONTH ) )
+		formatString: #,0
+		lineageTag: 0961357e-2295-5eef-8131-effac1ee4e1b
+
+	measure 'Clients MoM %' = DIVIDE ( [Clients Served] - [Clients Served PM], [Clients Served PM] )
+		formatString: 0.0%
+		lineageTag: 3513d4f9-b825-50c2-8820-248b61452ef2
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 430e07a6-ae35-504d-b85d-0a1434efce60
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column report_month
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 31b96dac-8351-567f-9d46-af3901827d92
+		summarizeBy: none
+		sourceColumn: report_month
+
+	column ma_code
+		dataType: string
+		isHidden
+		lineageTag: 2909e46b-b15b-51e1-9114-aac929e1c42a
+		summarizeBy: none
+		sourceColumn: ma_code
+
+	column clinic_code
+		dataType: string
+		lineageTag: 9766fe9c-220f-5dce-b717-ed562e7b66d4
+		summarizeBy: none
+		sourceColumn: clinic_code
+
+	column service_code
+		dataType: string
+		isHidden
+		lineageTag: 66cd03e0-b5f3-51c8-bc93-12e9171dd10c
+		summarizeBy: none
+		sourceColumn: service_code
+
+	column age_group
+		dataType: string
+		lineageTag: 8c686fb5-69d0-57d2-9223-a10a857565ba
+		summarizeBy: none
+		sourceColumn: age_group
+
+	column channel
+		dataType: string
+		lineageTag: afd32f3d-eb63-5948-9a77-f3f1d6ef600b
+		summarizeBy: none
+		sourceColumn: channel
+
+	column clients_served
+		dataType: int64
+		lineageTag: 1aac2315-c760-555b-b50b-42342b2c0528
+		summarizeBy: none
+		sourceColumn: clients_served
+
+	column cyp
+		dataType: double
+		lineageTag: 402c7f0a-ccd8-5f83-9831-57f169aa220e
+		summarizeBy: none
+		sourceColumn: cyp
+
+	column is_youth
+		dataType: boolean
+		lineageTag: 0b25f5ed-3720-5d14-80ee-66ba1faeabf3
+		summarizeBy: none
+		sourceColumn: is_youth
+
+	partition fact_service_delivery = entity
+		mode: directLake
+		source
+			entityName: gold_fact_service_delivery
+			schemaName: dbo
+			expressionSource: DatabaseQuery

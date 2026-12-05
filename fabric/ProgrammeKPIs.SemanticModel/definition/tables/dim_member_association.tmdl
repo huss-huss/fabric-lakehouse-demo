@@ -1,0 +1,39 @@
+table dim_member_association
+	lineageTag: 65024d8b-8c86-5e51-a792-fb87cfaa6f91
+
+	column ma_code
+		dataType: string
+		lineageTag: 89670ad1-a900-5cd1-93d8-8843e5a2b859
+		summarizeBy: none
+		sourceColumn: ma_code
+
+	column ma_name
+		dataType: string
+		lineageTag: 3928ab19-5cb4-56c5-8259-727ce5040c26
+		summarizeBy: none
+		sourceColumn: ma_name
+
+	column country
+		dataType: string
+		lineageTag: 68ef8d57-8b20-5fa5-9a83-54a95c695d60
+		summarizeBy: none
+		sourceColumn: country
+
+	column iso3
+		dataType: string
+		lineageTag: d627b78b-41be-508f-8e4c-fe0b42a73a52
+		summarizeBy: none
+		sourceColumn: iso3
+
+	column region
+		dataType: string
+		lineageTag: b6293b91-7210-5642-bcbb-c16a8b3536c6
+		summarizeBy: none
+		sourceColumn: region
+
+	partition dim_member_association = entity
+		mode: directLake
+		source
+			entityName: gold_dim_member_association
+			schemaName: dbo
+			expressionSource: DatabaseQuery

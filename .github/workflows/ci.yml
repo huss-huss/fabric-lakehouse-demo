@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: astral-sh/setup-uv@v3
+      - run: uv sync
+      - run: uv run ruff check src tests
+      - run: uv run pytest
+      - name: Validate Fabric item JSON
+        run: |
+          for f in $(find fabric -name '.platform' -o -name '*.json' -o -name '*.pbism'); do
+            python -m json.tool "$f" > /dev/null || { echo "bad json: $f"; exit 1; }
+          done

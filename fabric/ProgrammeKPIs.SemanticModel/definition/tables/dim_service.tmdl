@@ -1,0 +1,33 @@
+table dim_service
+	lineageTag: 00162b5c-3fda-5a6e-ba88-73dc7dff4eb8
+
+	column service_code
+		dataType: string
+		lineageTag: 2aa6e6d3-2a58-5a41-a945-29f0d4c8808f
+		summarizeBy: none
+		sourceColumn: service_code
+
+	column service_name
+		dataType: string
+		lineageTag: f6c2044b-2357-53ad-bbe1-5d838b1303fb
+		summarizeBy: none
+		sourceColumn: service_name
+
+	column category
+		dataType: string
+		lineageTag: 737169f0-50cb-5fba-b2ca-205950624bd5
+		summarizeBy: none
+		sourceColumn: category
+
+	column cyp_factor
+		dataType: double
+		lineageTag: 63b52b2d-9cf3-5278-843f-c5f1a49073e8
+		summarizeBy: none
+		sourceColumn: cyp_factor
+
+	partition dim_service = entity
+		mode: directLake
+		source
+			entityName: gold_dim_service
+			schemaName: dbo
+			expressionSource: DatabaseQuery

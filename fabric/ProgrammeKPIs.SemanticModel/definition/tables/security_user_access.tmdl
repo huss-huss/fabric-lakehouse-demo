@@ -1,0 +1,31 @@
+table security_user_access
+	lineageTag: 66ea9110-b814-55a5-8bbc-fd80d3f731c0
+	isHidden
+
+	column user_upn
+		dataType: string
+		isHidden
+		lineageTag: 08db720f-55d0-5209-b10a-b75f52dbd171
+		summarizeBy: none
+		sourceColumn: user_upn
+
+	column region
+		dataType: string
+		isHidden
+		lineageTag: 112918f5-3eee-5b64-a878-79df64581530
+		summarizeBy: none
+		sourceColumn: region
+
+	column ma_code
+		dataType: string
+		isHidden
+		lineageTag: b15375cf-aefa-5c20-80c5-61cdc5bd981b
+		summarizeBy: none
+		sourceColumn: ma_code
+
+	partition security_user_access = entity
+		mode: directLake
+		source
+			entityName: gold_security_user_access
+			schemaName: dbo
+			expressionSource: DatabaseQuery

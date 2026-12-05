@@ -1,0 +1,49 @@
+table dim_date
+	lineageTag: 267ebb9b-91c4-542c-92f1-f87d895acdb3
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		lineageTag: 164a2296-4b1a-5327-9629-a2b07b76badb
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column month_start
+		dataType: dateTime
+		isKey
+		formatString: mmm yyyy
+		lineageTag: f3c54484-8490-5622-ab93-f864f2fd0452
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column year
+		dataType: int64
+		lineageTag: e979211a-4f8f-5995-a45d-5b5d6d7b8a81
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: int64
+		lineageTag: 5ef8771b-0e43-5ddc-b76f-3887b7f11e21
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column month
+		dataType: int64
+		lineageTag: f5d22ffc-4cd4-5fef-8a6d-eff23ba87f93
+		summarizeBy: none
+		sourceColumn: month
+
+	column month_label
+		dataType: string
+		lineageTag: d323ae47-3d65-55ee-b13c-18ed391dd26a
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: month_start
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: gold_dim_date
+			schemaName: dbo
+			expressionSource: DatabaseQuery

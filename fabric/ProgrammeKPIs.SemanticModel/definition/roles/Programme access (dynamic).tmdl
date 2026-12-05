@@ -1,0 +1,14 @@
+role 'Programme access (dynamic)'
+	modelPermission: read
+
+	/// Users see only their own mapping row; the table is hidden from report authors.
+	tablePermission security_user_access = [user_upn] = USERPRINCIPALNAME ()
+
+	/// A user sees a programme if their mapping allows its region (or '*') AND its code (or '*').
+	tablePermission dim_member_association =
+			VAR upn = USERPRINCIPALNAME ()
+			VAR regions = CALCULATETABLE ( VALUES ( security_user_access[region] ), security_user_access[user_upn] = upn )
+			VAR codes = CALCULATETABLE ( VALUES ( security_user_access[ma_code] ), security_user_access[user_upn] = upn )
+			RETURN
+			    ( "*" IN regions || dim_member_association[region] IN regions )
+			        && ( "*" IN codes || dim_member_association[ma_code] IN codes )

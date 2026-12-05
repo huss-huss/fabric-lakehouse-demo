@@ -1,0 +1,14 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+ref table dim_member_association
+ref table dim_service
+ref table dim_date
+ref table fact_service_delivery
+ref table security_user_access
+
+ref role 'Programme access (dynamic)'
+ref role 'Africa only (static)'
