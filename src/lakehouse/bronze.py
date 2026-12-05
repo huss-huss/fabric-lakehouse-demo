@@ -35,8 +35,9 @@ def ingest_reference(spark: SparkSession, paths: LakehousePaths, name: str, run_
 
 def ingest_service_delivery(spark: SparkSession, paths: LakehousePaths, run_id: str) -> int:
     target = paths.table("bronze", "service_delivery")
-    src_dir = f"{paths.landing}/service_delivery"
-    files = sorted(f for f in os.listdir(src_dir) if f.endswith(".csv")) if os.path.isdir(src_dir) \
+    src_dir = f"{paths.landing}/service_delivery"  # Spark path
+    fs_dir = f"{paths.fs_landing}/service_delivery"  # same folder, for listing files
+    files = sorted(f for f in os.listdir(fs_dir) if f.endswith(".csv")) if os.path.isdir(fs_dir) \
         else []
 
     seen: set[str] = set()
@@ -58,3 +59,12 @@ def run(spark: SparkSession, paths: LakehousePaths, run_id: str) -> dict[str, in
         "services": ingest_reference(spark, paths, "services", run_id),
         "service_delivery": ingest_service_delivery(spark, paths, run_id),
     }
+
+
+def latest_run_id(spark: SparkSession, paths: LakehousePaths) -> str:
+    """Run id of the most recent bronze load (for running silver/gold notebooks by hand)."""
+    row = (spark.read.format("delta").load(paths.table("bronze", "service_delivery"))
+           .orderBy(F.col("_ingested_at").desc()).select("_run_id").first())
+    if row is None:
+        raise RuntimeError("bronze_service_delivery is empty: run the bronze notebook first")
+    return row[0]

@@ -65,8 +65,8 @@ def main() -> None:
     args = ap.parse_args()
     paths = default_paths()
     if not args.no_generate:
-        n = generate(paths.landing, months=args.months)
-        print(f"generated {n} source rows into {paths.landing}")
+        n = generate(paths.fs_landing, months=args.months)
+        print(f"generated {n} source rows into {paths.fs_landing}")
     _summary(paths, run_all(paths))
 
 

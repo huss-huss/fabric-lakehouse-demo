@@ -19,6 +19,6 @@ jobs:
       - run: uv run pytest
       - name: Validate Fabric item JSON
         run: |
-          for f in $(find fabric -name '.platform' -o -name '*.json' -o -name '*.pbism'); do
+          for f in $(find fabric fabric-stage2 -name '.platform' -o -name '*.json' -o -name '*.pbism'); do
             python -m json.tool "$f" > /dev/null || { echo "bad json: $f"; exit 1; }
           done

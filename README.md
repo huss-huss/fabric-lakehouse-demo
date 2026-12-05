@@ -7,7 +7,7 @@ reports go from raw files to a governed Power BI semantic model where each user 
 - **Python data-quality framework**: row checks with a quarantine table and reasons, blocking table checks, results logged to a Delta table per run
 - **Incremental and idempotent**: new files only, latest correction per business key, Delta `MERGE` upserts
 - **Power BI semantic model in TMDL** (Direct Lake) with star schema, DAX measures and **dynamic row-level security**
-- **Git-first**: the `fabric/` folder uses Fabric's Git-integration item format, so the workspace can be synced from this repo
+- **Git-first**: `fabric/` and `fabric-stage2/` use Fabric's Git-integration item format, so the workspace can be synced from this repo
 - **Tested**: 13 pytest tests (quality rules, end-to-end pipeline, re-run idempotency, incremental merge, RLS rule) and CI on GitHub Actions
 
 All data is synthetic and aggregate (no client-level records, no personal data).
@@ -100,11 +100,20 @@ Output lands in `data/lakehouse/` with the same `Files/` and `Tables/` layout as
 
 ## Deploy to Microsoft Fabric
 
-1. Create a workspace (trial or F-SKU capacity) and connect it to this repo: *Workspace settings → Git integration*, folder `fabric/`.
-2. Build the wheel (`uv build`) and add it to a Fabric **Environment** named `env_lakehouse` (custom library); the notebooks import the `lakehouse` package from it.
-3. Attach the notebooks to `lh_programmes`, run `nb_00_generate_sample_data` once (or land real extracts in `Files/landing`).
-4. In `pl_medallion_daily`, re-select the three notebooks in their activities (item ids are workspace-specific), then run or schedule it.
-5. In `ProgrammeKPIs`, set the lakehouse SQL endpoint in `expressions.tmdl`, refresh, and add users to the RLS role. Test with *View as role*.
+Two stages, because the pipeline and the semantic model need ids that only exist after the lakehouse is created.
+
+**Stage 1: lakehouse + notebooks (Git sync of `fabric/`)**
+1. Create a workspace on a Fabric trial or F-SKU capacity.
+2. *Workspace settings → Git integration → GitHub*, connect this repo, branch `main`, folder `fabric`, then *Sync*.
+   This creates the `lh_programmes` lakehouse and the four notebooks.
+3. Build the wheel (`uv build`) and upload `dist/fabric_lakehouse_demo-*.whl` to the lakehouse under `Files/wheels/`.
+4. Open each notebook, attach `lh_programmes` as its default lakehouse, and run `nb_00 → nb_01 → nb_02 → nb_03`.
+
+**Stage 2: pipeline + semantic model (`fabric-stage2/`)**
+5. Fill in the real ids: the notebook and workspace ids in `pl_medallion_daily.DataPipeline/pipeline-content.json`
+   and the lakehouse SQL endpoint in `ProgrammeKPIs.SemanticModel/definition/expressions.tmdl`.
+6. Move both folders into `fabric/`, commit, and *Update all* from the workspace's Source control panel.
+7. Add users to the RLS role on the semantic model and check it with *View as role*.
 
 ## Repository layout
 
@@ -116,9 +125,10 @@ src/lakehouse/        pipeline package (same code runs locally and in Fabric not
   gold.py             star schema, KPI aggregate, RLS access table
   quality.py          data-quality framework
   rls.py              Python mirror of the DAX RLS rule
-fabric/               Fabric Git-integration items
+fabric/               Fabric Git-integration items, stage 1
   lh_programmes.Lakehouse
   nb_0*.Notebook      thin notebooks calling the package
+fabric-stage2/        items that need workspace ids first
   pl_medallion_daily.DataPipeline
   ProgrammeKPIs.SemanticModel   TMDL: tables, measures, relationships, RLS roles
 tests/                pytest: quality rules, end-to-end, idempotency, incremental, RLS

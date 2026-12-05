@@ -1,6 +1,6 @@
 """Python mirror of the semantic model's dynamic RLS rule, so the rule itself is unit-tested.
 
-DAX (fabric/ProgrammeKPIs.SemanticModel/definition/roles/Programme access (dynamic).tmdl):
+DAX (fabric-stage2/ProgrammeKPIs.SemanticModel/definition/roles/Programme access (dynamic).tmdl):
   ("*" IN regions || [region] IN regions) && ("*" IN codes || [ma_code] IN codes)
 """
 
