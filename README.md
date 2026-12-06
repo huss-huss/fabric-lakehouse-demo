@@ -1,5 +1,7 @@
 # Fabric Lakehouse Demo: medallion pipeline, data-quality checks, Power BI RLS
 
+[![CI](https://github.com/huss-huss/fabric-lakehouse-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/huss-huss/fabric-lakehouse-demo/actions/workflows/ci.yml)
+
 A small, complete Microsoft Fabric project for programme reporting in a health-services NGO network: monthly clinic
 reports go from raw files to a governed Power BI semantic model where each user only sees their own region or country.
 
